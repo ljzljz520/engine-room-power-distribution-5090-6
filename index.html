@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜渡码头</title>
+<link rel="stylesheet" href="shared/ship.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="shipname">夜渡</span>
+  <nav>
+    <a href="index.html" class="here">夜渡码头</a>
+    <a href="stall.html">浇线炉</a>
+    <a href="engine.html">轮机配电</a>
+    <a href="cabin.html">船员协作舱</a>
+  </nav>
+  <span class="clock">航程 <b id="clock">——</b></span>
+</header>
+
+<main class="wrap">
+  <h1>夜渡码头</h1>
+  <p class="sub">一班夜渡,余电表引出一根加热线,吊着甲板上糖画摊的浇线炉与保温台。孩子排着队,等两只糖鸟。</p>
+
+  <div class="cards">
+    <a class="cardlink panel" href="stall.html">
+      <div class="big">夜渡糖画摊 · 浇线炉</div>
+      <div class="muted small">开炉、调限额、拖糖勺浇出春燕与立鹤;靠岸时提起成品,按脱落部位与可领取时刻结账。</div>
+    </a>
+    <a class="cardlink panel" href="engine.html">
+      <div class="big">轮机配电</div>
+      <div class="muted small">余电表与配电回路在此;浇线炉开炉后留下用料对照件,现场证据允许在此换掉。</div>
+    </a>
+    <a class="cardlink panel" href="cabin.html">
+      <div class="big">船员协作舱</div>
+      <div class="muted small">试做台里直接试浇线炉;检验台追查它用过哪份材料,核对配电那边的现场证据。</div>
+    </a>
+  </div>
+
+  <section class="panel" style="margin-top:16px;">
+    <h2>规矩</h2>
+    <div class="small muted">
+      一、炉子和保温台共用一根加热线,限额由摊主在开炉之后调整,实取不超过余电表。<br>
+      二、上一幅的余温能拉长下一笔,也会焐坏先画的细脚;台温过高,糖画凝不了。<br>
+      三、委托甲只认薄翼完整,委托乙须在到岸前能拿走;靠岸提起时,脱落部位照单扣钱。<br>
+      四、开炉即在轮机配电留下对照件;现场证据可换,船员协作舱检验真假。
+    </div>
+  </section>
+</main>
+
+<script src="shared/sim.js"></script>
+<script src="shared/ship.js"></script>
+<script>
+  (function () {
+    SHIP.voyage();
+    setInterval(function () {
+      var vs = SHIP.voyageState();
+      document.getElementById('clock').textContent = vs.arrived ? '已靠岸' : '剩 ' + SHIP.fmtT(vs.remain).slice(3);
+    }, 500);
+  })();
+</script>
+</body>
+</html>

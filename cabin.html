@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>船员协作舱 · 夜渡</title>
+<link rel="stylesheet" href="shared/ship.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="shipname">夜渡 · 协作舱</span>
+  <nav>
+    <a href="index.html">夜渡码头</a>
+    <a href="stall.html">浇线炉</a>
+    <a href="engine.html">轮机配电</a>
+    <a href="cabin.html" class="here">船员协作舱</a>
+  </nav>
+  <span class="clock">航程 <b id="clock">——</b></span>
+</header>
+
+<main class="wrap">
+  <h1>船员协作舱</h1>
+  <p class="sub">左舷是试做台,浇线炉就架在这儿,直接上手试;右舷是检验台,追查浇线炉用过哪份材料,并核对轮机配电的现场证据。</p>
+
+  <div class="grid" style="grid-template-columns: 1.4fr 1fr;">
+    <section class="panel">
+      <h2>试做台 <span class="muted small">—— 浇线炉实机,直接试</span></h2>
+      <iframe class="tryout" src="stall.html" title="夜渡糖画摊 · 浇线炉"></iframe>
+      <div class="small muted" style="margin-top:6px;">
+        在舱内框里即可开炉、接单、拖勺浇线;也可以<a href="stall.html" target="_blank">单开一页</a>。
+      </div>
+    </section>
+
+    <div class="grid" style="align-content:start;">
+      <section class="panel">
+        <h2>检验台 · 用料追查</h2>
+        <div id="usage-table" class="small">读取中……</div>
+        <div class="row" style="margin:10px 0;">
+          <button id="btn-verify" class="primary">检验现场证据</button>
+          <button id="btn-refresh">刷新台账</button>
+        </div>
+        <div id="verdict"></div>
+      </section>
+
+      <section class="panel">
+        <h2>证据现状</h2>
+        <div id="evidence-now" class="small muted">读取中……</div>
+        <div class="small muted" style="margin-top:8px;">
+          轮机配电一页允许<a href="engine.html" target="_blank">换掉现场证据</a>;换过之后再回这里检验,即可见分晓。
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>结算记录</h2>
+        <div id="settlements" class="small muted">尚无结账记录。</div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="shared/sim.js"></script>
+<script src="shared/ship.js"></script>
+<script src="js/cabin.js"></script>
+</body>
+</html>

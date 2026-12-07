@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轮机配电 · 夜渡</title>
+<link rel="stylesheet" href="shared/ship.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="shipname">夜渡 · 轮机</span>
+  <nav>
+    <a href="index.html">夜渡码头</a>
+    <a href="stall.html">浇线炉</a>
+    <a href="engine.html" class="here">轮机配电</a>
+    <a href="cabin.html">船员协作舱</a>
+  </nav>
+  <span class="clock">航程 <b id="clock">——</b></span>
+</header>
+
+<main class="wrap">
+  <h1>轮机配电</h1>
+  <p class="sub">余电表挂在主母线上,其中一路引到甲板,接给船上糖画摊的浇线炉。此处保存浇线炉开炉时同步来的用料对照件,以及配电现场的证据回执。</p>
+
+  <div class="grid" style="grid-template-columns: 1.2fr 1fr;">
+    <div class="grid" style="align-content:start;">
+      <section class="panel">
+        <h2>余电表</h2>
+        <div class="row" style="margin-bottom:8px;">
+          <div class="gauge"><span class="v mono" id="g-surplus">——</span><span class="k">当前余电 kW</span></div>
+          <div class="gauge"><span class="v mono" id="g-remain">——</span><span class="k">离到岸</span></div>
+        </div>
+        <canvas id="spark" width="520" height="90" style="width:100%;background:#0a1220;border:1px solid var(--line);border-radius:6px;"></canvas>
+        <div class="small muted">近两分钟余电曲线(全船共读同一表)。</div>
+      </section>
+
+      <section class="panel">
+        <h2>配电回路</h2>
+        <table class="ledger">
+          <tr><th>回路</th><th>状态</th><th>实取</th></tr>
+          <tr><td>舱面照明</td><td class="muted">常供</td><td class="mono">0.60 kW</td></tr>
+          <tr><td>舱底泵</td><td class="muted">间歇</td><td class="mono" id="pump-kw">——</td></tr>
+          <tr>
+            <td><b class="amber">夜渡糖画摊 · 浇线炉</b></td>
+            <td id="furnace-state" class="muted">未开炉</td>
+            <td class="mono" id="furnace-kw">——</td>
+          </tr>
+        </table>
+        <div id="furnace-detail" class="small muted" style="margin-top:8px;">浇线炉尚未上线。</div>
+      </section>
+
+      <section class="panel">
+        <h2>结算记录</h2>
+        <div id="settlements" class="small muted">尚无结账记录。</div>
+      </section>
+    </div>
+
+    <div class="grid" style="align-content:start;">
+      <section class="panel">
+        <h2>对照件 <span class="muted small">—— 浇线炉开炉时同步,不可在此改动</span></h2>
+        <div id="reference-slip" class="slip">
+          <div class="title">用料对照件</div>
+          <div>尚无。浇线炉开炉后,此处留下它用过哪份材料。</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>现场证据 <span class="muted small">—— 本页允许换掉</span></h2>
+        <div id="site-slip" class="slip">
+          <div class="title">现场证据 · 用料回执</div>
+          <div>尚无。</div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <select id="swap-select"></select>
+          <button id="btn-swap" class="danger">换掉现场证据</button>
+        </div>
+        <div class="small muted" style="margin-top:6px;">
+          换掉只改现场证据,不动对照件;换证全程留痕,船员协作舱可检验。
+        </div>
+        <div id="swap-history" style="margin-top:10px;"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="shared/sim.js"></script>
+<script src="shared/ship.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>

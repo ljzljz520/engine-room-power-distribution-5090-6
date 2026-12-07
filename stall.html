@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜渡糖画摊 · 浇线炉</title>
+<link rel="stylesheet" href="shared/ship.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="shipname">夜渡 · 糖画摊</span>
+  <nav>
+    <a href="index.html">夜渡码头</a>
+    <a href="stall.html" class="here">浇线炉</a>
+    <a href="engine.html">轮机配电</a>
+    <a href="cabin.html">船员协作舱</a>
+  </nav>
+  <span class="clock">航程 <b id="clock">——</b></span>
+</header>
+
+<main class="wrap">
+  <h1>夜渡糖画摊 · 浇线炉</h1>
+  <p class="sub">
+    余电表引出的一根加热线,同时吊着熔糖炉与保温台。上一幅的余温会把下一笔拉长,也会焐坏先画的细脚。
+    孩子排着队,两张委托:一张只认薄翼完整,一张须在到岸前能拿走。
+  </p>
+
+  <div class="grid" style="grid-template-columns: 1.5fr 1fr;">
+    <div class="grid" style="align-content:start;">
+      <section class="panel">
+        <h2>浇线案板</h2>
+        <canvas id="slab" class="board" width="560" height="380"></canvas>
+        <div class="row" style="margin-top:8px;">
+          <button id="btn-scrape" disabled>刮掉本笔</button>
+          <button id="btn-toplate" disabled>移上保温台</button>
+          <span id="pour-hint" class="muted small">开炉之后才能浇线。</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>保温台 <span class="muted small">—— 与炉子共用同一根加热线</span></h2>
+        <canvas id="plate" class="plate" width="560" height="170"></canvas>
+        <div id="resting-status" class="small muted" style="margin-top:6px;">台上空空。</div>
+      </section>
+    </div>
+
+    <div class="grid" style="align-content:start;">
+      <section class="panel">
+        <h2>加热线</h2>
+        <div class="row" style="margin-bottom:8px;">
+          <div class="gauge"><span class="v mono" id="g-surplus">——</span><span class="k">余电表 kW</span></div>
+          <div class="gauge"><span class="v mono" id="g-draw">——</span><span class="k">实取 kW</span></div>
+          <div class="gauge"><span class="v mono" id="g-energy">0.000</span><span class="k">用电 kWh</span></div>
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <div class="gauge"><span class="v mono" id="g-pot">18°</span><span class="k">炉温</span></div>
+          <div class="gauge"><span class="v mono" id="g-plate">18°</span><span class="k">台温</span></div>
+          <div class="gauge"><span class="v mono" id="g-spoon">18°</span><span class="k">勺温</span></div>
+          <div class="gauge"><span class="v mono" id="g-syrup">——</span><span class="k">糖浆余量</span></div>
+        </div>
+        <div id="undervolt" class="notice bad small" style="display:none;">余电不足,线路欠压——实取低于限额。</div>
+        <div class="row">
+          <label class="small muted" for="quota">摊主限额(开炉后可调)</label>
+          <input type="range" id="quota" min="0.4" max="4" step="0.1" value="1.5" disabled style="flex:1;">
+          <b id="quota-v" class="mono">1.5 kW</b>
+        </div>
+        <div class="row">
+          <label class="small muted" for="split">炉 ↔ 保温台</label>
+          <input type="range" id="split" min="0" max="100" value="70" style="flex:1;">
+          <b id="split-v" class="mono">炉 70%</b>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <select id="batch-select"></select>
+          <button id="btn-open" class="primary">开炉</button>
+          <button id="btn-reheat" disabled>安排复热</button>
+        </div>
+        <div class="small muted" style="margin-top:6px;">
+          勺温低于 92°C 不出线;复热时加热线优先供炉,升回 118°C 自动撤。
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>委托队列 <span class="muted small">—— 孩子排队挑糖画</span></h2>
+        <div id="queue"></div>
+      </section>
+
+      <section class="panel">
+        <h2>航程</h2>
+        <div class="row">
+          <div class="gauge"><span class="v mono" id="g-remain">——</span><span class="k">离到岸</span></div>
+          <button id="btn-dock" disabled>鸣笛提前靠岸</button>
+          <button id="btn-newvoyage" class="danger">新航程</button>
+        </div>
+      </section>
+
+      <section class="panel" id="settle-panel" style="display:none;">
+        <h2>靠岸结账</h2>
+        <div id="lift-area"></div>
+        <div id="bill"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="shared/sim.js"></script>
+<script src="shared/ship.js"></script>
+<script src="js/stall.js"></script>
+</body>
+</html>
